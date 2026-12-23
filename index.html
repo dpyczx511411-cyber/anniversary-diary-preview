@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>写给亲亲老婆的 365 天 · 一周年胶片日记</title>
+  <meta name="description" content="一本写给亲亲老婆的一周年暖调胶片互动纪念相册，附 45 秒专属压轴短片与可保存纪念票根。" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23c86d51'/><text x='32' y='40' font-size='22' text-anchor='middle' fill='%23fffdf9' font-family='serif'>365</text></svg>" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- 快捷预览条（桌面和手机预览模式均可用，点击隐藏进入纯全屏） -->
+  <aside class="desktop-preview-bar" id="previewBar" aria-label="本地预览控制条">
+    <div class="preview-bar-brand">
+      <span class="preview-dot"></span>
+      <span>预览 · 密码 <strong>1224</strong></span>
+    </div>
+    <nav class="preview-step-pills" id="previewStepNav" aria-label="快捷跳屏"></nav>
+    <button type="button" class="preview-close-btn" id="previewCloseBtn" aria-label="隐藏预览条">隐藏</button>
+  </aside>
+
+  <!-- 手机端主舞台容器 -->
+  <div class="viewport-shell">
+    <main class="app-stage" id="appStage">
+      <!-- 全局极轻微纸感胶片颗粒层（pointer-events: none 不阻挡交互） -->
+      <div class="film-grain-overlay" aria-hidden="true"></div>
+
+      <!-- 顶部极细进度点与黑胶 BGM 控件 -->
+      <header class="stage-topbar" id="stageTopbar">
+        <div class="progress-dots" id="progressDots" aria-label="章节进度"></div>
+        <button class="vinyl-toggle" id="vinylToggle" type="button" aria-label="切换背景音乐" title="背景音乐开关">
+          <span class="vinyl-disc">
+            <span class="vinyl-label"></span>
+          </span>
+          <span class="vinyl-status" id="vinylStatus">静音</span>
+        </button>
+      </header>
+
+      <!-- ==================== 第 1 屏：复古数字密码锁 ==================== -->
+      <section class="screen is-active" id="screen-1" data-screen="1" aria-label="专属密码解锁">
+        <div class="screen-inner screen-lock">
+          <div class="envelope-crest">
+            <div class="wax-seal" id="waxSeal">
+              <span class="wax-monogram">365</span>
+            </div>
+<!-- preview-build: v3 -->
+            <p class="eyebrow-tag">ONLY FOR 亲亲老婆</p>
+            <h1 class="display-title">第一本胶片日记</h1>
+            <p class="subtitle-copy">输入我们的专属纪念日，拆开这一年的回忆（预览密码 1224）</p>
+          </div>
+
+          <div class="passcode-slots" id="passcodeSlots" aria-live="polite">
+            <div class="code-slot" id="slot-0">·</div>
+            <div class="code-slot" id="slot-1">·</div>
+            <div class="code-slot" id="slot-2">·</div>
+            <div class="code-slot" id="slot-3">·</div>
+          </div>
+
+          <p class="passcode-feedback" id="passcodeFeedback" role="status">&nbsp;</p>
+          <button class="bypass-link is-hidden" id="bypassLockBtn" type="button">
+            好啦不考你了，点这里直接进去 →
+          </button>
+
+          <!-- 页面内置复古数字键盘：完全不唤起系统输入法 -->
+          <div class="vintage-keypad" id="vintageKeypad" role="group" aria-label="纪念日数字键盘">
+            <button type="button" class="key-btn" data-key="1">1</button>
+            <button type="button" class="key-btn" data-key="2">2</button>
+            <button type="button" class="key-btn" data-key="3">3</button>
+            <button type="button" class="key-btn" data-key="4">4</button>
+            <button type="button" class="key-btn" data-key="5">5</button>
+            <button type="button" class="key-btn" data-key="6">6</button>
+            <button type="button" class="key-btn" data-key="7">7</button>
+            <button type="button" class="key-btn" data-key="8">8</button>
+            <button type="button" class="key-btn" data-key="9">9</button>
+            <button type="button" class="key-btn key-fn" data-key="hint">提示</button>
+            <button type="button" class="key-btn" data-key="0">0</button>
+            <button type="button" class="key-btn key-fn" data-key="back">删除</button>
+          </div>
+
+          <button type="button" class="primary-action-btn lock-confirm-btn is-pending" id="confirmPasscodeBtn">
+            请输入 4 位纪念日密码
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== 第 2 屏：我们的年度数字 ==================== -->
+      <section class="screen" id="screen-2" data-screen="2" aria-label="我们的年度数字">
+        <div class="screen-inner screen-stats">
+          <div class="chapter-header">
+            <span class="chapter-index">CHAPTER 01</span>
+            <p class="typewriter-dates" id="statsDateRange"></p>
+            <h2 class="chapter-title">把这一年，算成几个温柔的数字</h2>
+          </div>
+
+          <div class="stats-grid" id="statsGrid"></div>
+
+          <div class="screen-footer">
+            <button type="button" class="primary-action-btn" data-next="3">
+              翻开第一页记忆 →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 第 3 屏：心动聊天回放 ==================== -->
+      <section class="screen" id="screen-3" data-screen="3" aria-label="心动聊天回放">
+        <div class="screen-inner screen-chats">
+          <div class="chapter-header">
+            <span class="chapter-index">CHAPTER 02</span>
+            <h2 class="chapter-title">那些舍不得删掉的对话</h2>
+            <p class="chapter-lead">轻点每句气泡下的便签，看看我当时的内心 OS</p>
+          </div>
+
+          <div class="chat-paper-box" id="chatPaperBox"></div>
+
+          <div class="chat-controls">
+            <button type="button" class="secondary-pill-btn" id="revealNextChatBtn">
+              下一条回忆对话 ↓
+            </button>
+          </div>
+
+          <div class="screen-footer">
+            <button type="button" class="primary-action-btn" data-next="4">
+              继续转动时光胶卷 →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 第 4 屏：365 天时光胶卷 ==================== -->
+      <section class="screen" id="screen-4" data-screen="4" aria-label="365 天时光胶卷">
+        <div class="screen-inner screen-filmstrip">
+          <div class="chapter-header">
+            <span class="chapter-index">CHAPTER 03</span>
+            <h2 class="chapter-title">365 天时光胶卷</h2>
+            <p class="chapter-lead" id="filmChapterLabel">初见与心动 · 1 / 6</p>
+          </div>
+
+          <div class="film-roll-shell" id="filmRollShell">
+            <div class="sprocket-row" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+
+            <div class="film-frame-viewport" id="filmFrameViewport">
+              <figure class="film-frame-card" id="filmFrameCard">
+                <div class="film-photo-wrap">
+                  <img id="filmPhotoImg" src="" alt="回忆胶片照片" />
+                  <span class="film-code-badge" id="filmCodeBadge">KODAK 400 · 01A</span>
+                  <span class="film-date-stamp" id="filmDateStamp">'25 12 24</span>
+                </div>
+                <figcaption class="film-caption-panel">
+                  <div class="film-location" id="filmLocation"></div>
+                  <p class="film-caption-text" id="filmCaptionText"></p>
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="sprocket-row" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="film-nav-bar">
+            <button type="button" class="film-arrow-btn" id="filmPrevBtn" aria-label="上一帧">← 上一帧</button>
+            <div class="film-dots" id="filmDots"></div>
+            <button type="button" class="film-arrow-btn" id="filmNextBtn" aria-label="下一帧">下一帧 →</button>
+          </div>
+
+          <div class="screen-footer">
+            <button type="button" class="primary-action-btn" data-next="5">
+              去暗房洗几张特别的照片 →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 第 5 屏：暗房显影拍立得 ==================== -->
+      <section class="screen" id="screen-5" data-screen="5" aria-label="暗房显影拍立得">
+        <div class="screen-inner screen-polaroid">
+          <div class="chapter-header">
+            <span class="chapter-index">CHAPTER 04</span>
+            <h2 class="chapter-title">暗房显影拍立得</h2>
+            <p class="chapter-lead" id="polaroidHint">用手指轻轻擦拭相纸显影，或直接轻点相纸</p>
+          </div>
+
+          <div class="polaroid-tabs" id="polaroidTabs" role="tablist"></div>
+
+          <div class="polaroid-stage">
+            <div class="polaroid-flipper" id="polaroidFlipper">
+              <!-- 拍立得正面 -->
+              <div class="polaroid-face polaroid-front">
+                <div class="polaroid-photo-slot" id="polaroidPhotoSlot">
+                  <img id="polaroidImg" src="" alt="显影拍立得照片" />
+                  <canvas id="scratchCanvas" class="scratch-canvas"></canvas>
+                  <div class="develop-progress-pill" id="developProgressPill">显影进度 0%</div>
+                </div>
+                <div class="polaroid-front-footer">
+                  <span class="polaroid-hand-note" id="polaroidFrontCaption"></span>
+                  <span class="polaroid-date-mini" id="polaroidFrontDate"></span>
+                </div>
+                <button type="button" class="polaroid-action-chip" id="polaroidQuickBtn">
+                  轻点直接显影 ✨
+                </button>
+              </div>
+
+              <!-- 拍立得背面（手写信纸） -->
+              <div class="polaroid-face polaroid-back">
+                <div class="letter-paper">
+                  <p class="letter-heading" id="polaroidLetterTitle"></p>
+                  <p class="letter-body" id="polaroidLetterBody"></p>
+                  <p class="letter-sign" id="polaroidLetterSign"></p>
+                </div>
+                <button type="button" class="polaroid-action-chip is-back" id="polaroidFlipBackBtn">
+                  翻回正面照片 ↺
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="screen-footer">
+            <button type="button" class="primary-action-btn" id="toFinaleBtn" data-next="6">
+              还有最后一份礼物，准备好了吗？ →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 第 6 屏：9:16 沉浸放映厅（45 秒短片） ==================== -->
+      <section class="screen screen-dark" id="screen-6" data-screen="6" aria-label="45 秒压轴放映厅">
+        <div class="theater-wrap">
+          <!-- 开映前仪式幕布 -->
+          <div class="theater-curtain" id="theaterCurtain">
+            <span class="cinema-eyebrow">FINALE · 45 SECONDS</span>
+            <h2 class="cinema-heading">亲亲老婆，戴上耳机<br />或调大一点音量</h2>
+            <p class="cinema-sub">前面没剧透过的回忆，都藏在下面这 45 秒里</p>
+            <button type="button" class="cinema-play-btn" id="startFinaleBtn">
+              <span class="play-triangle">▶</span>
+              <span>放映我们的第 365 天</span>
+            </button>
+            <p class="cinema-audio-note">点击后网页背景钢琴将平滑淡出，切换至压轴曲目</p>
+          </div>
+
+          <!-- 真实 MP4 播放器（填入 CONFIG.finaleVideoUrl 后启用，内置微信/iOS 避坑属性） -->
+          <video
+            id="realFinaleVideo"
+            class="finale-video is-hidden"
+            playsinline
+            webkit-playsinline="true"
+            x5-video-player-type="h5-page"
+            x5-video-player-fullscreen="true"
+            x5-video-orientation="portrait"
+            preload="metadata"
+          ></video>
+
+          <!-- 45 秒 9:16 实时导演预览播放器（占位素材模式下运行） -->
+          <div class="director-player is-hidden" id="directorPlayer">
+            <canvas id="finaleCanvas" class="finale-canvas" width="540" height="960"></canvas>
+            <div class="director-badge" id="directorBeatBadge">00:00 · 开场</div>
+            <div class="director-ducking-pill is-hidden" id="directorDuckingPill"></div>
+          </div>
+
+          <!-- 克制的播放控制条 -->
+          <div class="theater-controls is-hidden" id="theaterControls">
+            <button type="button" class="cinema-mini-btn" id="finalePauseBtn">暂停</button>
+            <div class="cinema-progress-track" id="finaleProgressTrack">
+              <div class="cinema-progress-fill" id="finaleProgressFill"></div>
+            </div>
+            <span class="cinema-timecode" id="finaleTimecode">00:00 / 00:45</span>
+            <button type="button" class="cinema-mini-btn" id="skipToTicketBtn">看票根 →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 第 7 屏：一周年纪念票根 & 续签第二年 ==================== -->
+      <section class="screen" id="screen-7" data-screen="7" aria-label="一周年纪念票根">
+        <div class="screen-inner screen-ticket">
+          <canvas id="fireworksCanvas" class="fireworks-canvas" aria-hidden="true"></canvas>
+
+          <div class="chapter-header compact">
+            <span class="chapter-index">KEEPSAKE · NO. 0365</span>
+            <h2 class="chapter-title">一周年专属纪念票根</h2>
+          </div>
+
+          <!-- 真实 <img> 元素：确保微信与 Safari 长按即可直接保存图片 -->
+          <div class="ticket-img-frame">
+            <img
+              id="ticketExportImg"
+              class="ticket-export-img"
+              src=""
+              alt="致亲亲老婆的一周年专属纪念票根"
+            />
+          </div>
+
+          <p class="save-hint">长按上方票根，即可保存到手机相册</p>
+
+          <div class="ticket-actions">
+            <button type="button" class="primary-action-btn renew-btn" id="renewYearBtn">
+              签收这份回忆 · 续签第二年 ✨
+            </button>
+            <div class="ticket-sub-links">
+              <button type="button" class="text-link-btn" id="replayFinaleBtn">再看一遍 45 秒短片</button>
+              <span class="link-sep">·</span>
+              <button type="button" class="text-link-btn" id="restartAlbumBtn">回到相册重温</button>
+              <span class="link-sep">·</span>
+              <a class="text-link-btn" id="downloadTicketLink" download="anniversary-ticket-0365.png">下载原图</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 隐藏的音频标签（填写 CONFIG.bgmUrl 时使用） -->
+  <audio id="bgmAudio" loop preload="auto" playsinline></audio>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
